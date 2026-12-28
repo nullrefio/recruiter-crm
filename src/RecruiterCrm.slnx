@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/artifacts/">
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Project Path="Nullref.RecruiterCrm.DataStorage.Migrations/Nullref.RecruiterCrm.DataStorage.Migrations.csproj" />
+  <Project Path="Nullref.RecruiterCrm.DataStorage.Services.Core/Nullref.RecruiterCrm.DataStorage.Services.Core.csproj" />
+  <Project Path="Nullref.RecruiterCrm.DataStorage.Services.Core.Tests/Nullref.RecruiterCrm.DataStorage.Services.Core.Tests.csproj" />
+  <Project Path="Nullref.RecruiterCrm.DataStorage/Nullref.RecruiterCrm.DataStorage.csproj" />
+  <Project Path="Nullref.RecruiterCrm.Domain.Types/Nullref.RecruiterCrm.Domain.Types.csproj" />
+  <Project Path="Nullref.RecruiterCrm.Infrastructure/Nullref.RecruiterCrm.Infrastructure.csproj" />
+  <Project Path="Nullref.RecruiterCrm.Infrastructure.Tests/Nullref.RecruiterCrm.Infrastructure.Tests.csproj" />
+  <Project Path="Nullref.RecruiterCrm.Integrations.Hirehub/Nullref.RecruiterCrm.Integrations.Hirehub.csproj" />
+  <Project Path="Nullref.RecruiterCrm.Integrations.Messaging/Nullref.RecruiterCrm.Integrations.Messaging.csproj" />
+  <Project Path="Nullref.RecruiterCrm.Integrations.Messaging.Tests/Nullref.RecruiterCrm.Integrations.Messaging.Tests.csproj" />
+  <Project Path="Nullref.RecruiterCrm.MockData/Nullref.RecruiterCrm.MockData.csproj" />
+  <Project Path="Nullref.RecruiterCrm.MockData.TestHarness/Nullref.RecruiterCrm.MockData.TestHarness.csproj" />
+  <Project Path="Nullref.RecruiterCrm.WebsiteApi/Nullref.RecruiterCrm.WebsiteApi.csproj" />
+  <Project Path="Nullref.RecruiterCrm.WebsiteApi.ValidatorTests/Nullref.RecruiterCrm.WebsiteApi.ValidatorTests.csproj" />
+  <Project Path="Nullref.RecruiterCrm.WebsiteApi.Tests/Nullref.RecruiterCrm.WebsiteApi.Tests.csproj" />
+</Solution>

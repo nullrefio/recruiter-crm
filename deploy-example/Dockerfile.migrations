@@ -1,0 +1,6 @@
+# Runtime-only image, same idea as Dockerfile.api - just runs the already
+# `dotnet publish`-ed migrations executable against ConnectionStrings__Default.
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY . .
+ENTRYPOINT ["dotnet", "Nullref.RecruiterCrm.DataStorage.Migrations.dll"]

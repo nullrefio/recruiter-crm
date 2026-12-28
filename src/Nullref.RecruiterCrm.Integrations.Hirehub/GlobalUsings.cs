@@ -1,0 +1,16 @@
+global using System.Collections.ObjectModel;
+global using System.Reflection;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Logging;
+global using Nullref.Common.DependencyInjection;
+global using Nullref.Common.Logging;
+global using Nullref.Common.ModelBases;
+global using Nullref.HireHub.IntegrationApi.ApiClient;
+global using Nullref.RecruiterCrm.DataStorage;
+global using Nullref.RecruiterCrm.Domain.Types;
+global using Nullref.RecruiterCrm.Infrastructure;
+global using Nullref.RecruiterCrm.Integrations.Hirehub.Models;
+global using Nullref.RecruiterCrm.Integrations.Hirehub.Utilities;
+global using DbEntity = Nullref.RecruiterCrm.DataStorage.Entity;

@@ -1,0 +1,10 @@
+dist
+node_modules
+coverage
+playwright-report
+test-results
+package-lock.json
+# Generated from the API's contract; never hand-formatted.
+openapi.json
+src/lib/api-schema.d.ts
+*.md

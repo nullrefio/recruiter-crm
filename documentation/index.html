@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Recruiter CRM: Feature Tour</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 48V16h13a9.5 9.5 0 0 1 0 19H19'/%3E%3Cpath d='M33 36l6.5 9.5L52 29'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="A tour of Recruiter CRM, a proof of concept: find clinicians before they apply, reach them with consent, log every contact and hand interested prospects to HireHub.">
+<style>
+/* Tokens are the same names and values as the product's own stylesheet (Website/src/index.css). */
+:root{
+  --color-bg:#f6f7f9; --color-surface:#ffffff; --color-surface-2:#eef1f4; --color-border:#d5dbe2;
+  --color-text:#17202a; --color-text-muted:#55606d;
+  --color-accent:#0f766e; --color-accent-strong:#115e59; --color-accent-contrast:#ffffff;
+  --color-focus:#2563eb;
+  --color-info-bg:#e0f2fe; --color-info-text:#075985;
+  --color-success-bg:#dcfce7; --color-success-text:#166534;
+  --color-warning-bg:#fef3c7; --color-warning-text:#92400e;
+  --color-danger-bg:#fee2e2; --color-danger-text:#991b1b;
+  --color-muted-bg:#e5e7eb; --color-muted-text:#4b5563;
+  --radius:8px; --shadow:0 1px 2px rgba(15,23,42,.08);
+  --font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --color-bg:#0f1419; --color-surface:#171d24; --color-surface-2:#1f2730; --color-border:#2f3a46;
+    --color-text:#e6ebf0; --color-text-muted:#9aa7b4;
+    --color-accent:#2dd4bf; --color-accent-strong:#5eead4; --color-accent-contrast:#062f2b;
+    --color-focus:#60a5fa;
+    --color-info-bg:#0c3047; --color-info-text:#7dd3fc;
+    --color-success-bg:#123a22; --color-success-text:#86efac;
+    --color-warning-bg:#422f0b; --color-warning-text:#fcd34d;
+    --color-danger-bg:#461414; --color-danger-text:#fca5a5;
+    --color-muted-bg:#27313c; --color-muted-text:#aab6c2;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.6;background:var(--color-bg);color:var(--color-text)}
+a{color:var(--color-accent-strong)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{background:var(--color-surface);border-bottom:1px solid var(--color-border);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+header.top strong{font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+header.top nav{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px}
+header.top nav a{text-decoration:none;color:var(--color-text-muted)}
+header.top nav a:hover{color:var(--color-accent-strong);text-decoration:underline}
+.hero{padding:56px 0 40px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--color-accent-strong)}
+h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px;font-weight:650;max-width:760px}
+.lead{font-size:19px;color:var(--color-text-muted);max-width:720px;margin:0 0 20px}
+.poc{display:inline-block;background:var(--color-warning-bg);color:var(--color-warning-text);border-radius:var(--radius);padding:8px 12px;font-size:14px;font-weight:600}
+section{padding:44px 0;border-top:1px solid var(--color-border)}
+section.tint{background:var(--color-surface-2)}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;font-weight:650}
+h3{font-size:17px;margin:0 0 6px}
+.sub{color:var(--color-text-muted);max-width:760px;margin:0 0 24px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.card p{margin:0;color:var(--color-text-muted);font-size:15px}
+.card.current{border-color:var(--color-accent);border-width:2px}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.b-built{background:var(--color-info-bg);color:var(--color-info-text)}
+.b-planned{background:var(--color-muted-bg);color:var(--color-muted-text)}
+.b-ok{background:var(--color-success-bg);color:var(--color-success-text)}
+.b-warn{background:var(--color-warning-bg);color:var(--color-warning-text)}
+.b-stop{background:var(--color-danger-bg);color:var(--color-danger-text)}
+.funnel{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.funnel .card{flex:1 1 220px}
+.arrow{align-self:center;font-size:26px;color:var(--color-text-muted)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:12px}
+ol.steps li{counter-increment:s;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:14px 16px 14px 56px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--color-accent);color:var(--color-accent-contrast);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+ol.steps strong{display:block}
+ol.steps span{color:var(--color-text-muted);font-size:15px}
+table{border-collapse:collapse;width:100%;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--color-border);vertical-align:top}
+th{background:var(--color-surface-2);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--color-text-muted)}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.mock{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:14px 16px;font-size:14px}
+.mock .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--color-border);flex-wrap:wrap}
+.mock .row:last-child{border-bottom:0}
+.note{background:var(--color-info-bg);color:var(--color-info-text);border-radius:var(--radius);padding:12px 14px;font-size:15px;margin-top:16px}
+.note.warn{background:var(--color-warning-bg);color:var(--color-warning-text)}
+ul.plain{margin:0;padding-left:20px;color:var(--color-text-muted)}
+ul.plain li{margin:4px 0}
+footer{padding:28px 0 48px;color:var(--color-text-muted);font-size:14px;border-top:1px solid var(--color-border)}
+@media (max-width:640px){h1{font-size:32px}h2{font-size:24px}.arrow{display:none}}
+@media print{header.top{position:static}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <strong><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="var(--color-accent)"/><g fill="none" stroke="var(--color-accent-contrast)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 48V16h13a9.5 9.5 0 0 1 0 19H19"/><path d="M33 36l6.5 9.5L52 29"/></g></svg>Recruiter CRM</strong>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#ecosystem">Where it fits</a>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#safeguards">Safeguards</a>
+      <a href="#people">Who uses it</a>
+      <a href="#status">Honest status</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero" id="overview">
+  <span class="eyebrow">Feature tour</span>
+  <h1>Find clinicians before they apply. Stay in touch. Hand over the ones who are interested.</h1>
+  <p class="lead">Recruiter CRM is where a recruiter works with people who have not applied yet: finding them, reaching out with their consent, logging every contact, and passing interested people to HireHub as candidates.</p>
+  <span class="poc">Proof of concept, not a live service. By default nothing is actually sent.</span>
+</div>
+
+<section id="ecosystem" class="tint">
+  <div class="wrap">
+    <h2>Where it fits in the ecosystem</h2>
+    <p class="sub">Recruiter CRM is one part of a family of companion sites. It works before a person applies; HireHub works after.</p>
+
+    <div class="funnel" role="list" aria-label="NpiData, then Recruiter CRM, then HireHub">
+      <div class="card" role="listitem"><h3>NpiData</h3><p>The public provider registry. Where clinicians are found.</p></div>
+      <div class="arrow" aria-hidden="true">&rarr;</div>
+      <div class="card current" role="listitem"><h3>Recruiter CRM <span class="badge b-ok">You are here</span></h3><p>Before anyone applies: prospects, consent-based outreach, every contact logged.</p></div>
+      <div class="arrow" aria-hidden="true">&rarr;</div>
+      <div class="card" role="listitem"><h3>HireHub</h3><p>After: candidates tied to jobs, screening, the hiring pipeline.</p></div>
+    </div>
+
+    <h3 style="margin-top:32px">Why it is a separate product</h3>
+    <div class="grid g3" style="margin-top:10px">
+      <div class="card"><h3>A prospect is not an applicant</h3><p>People found in the registry have no job and no application. An applicant tracking system is built around candidates tied to jobs, so prospects do not fit there.</p></div>
+      <div class="card"><h3>Cold outreach has its own rules</h3><p>Consent, opt-out, a do-not-contact list and quiet hours apply to messages sent before anyone has applied. That whole rule set lives in one place here, the contact gate.</p></div>
+      <div class="card"><h3>The hiring system stays clean</h3><p>Keeping outreach apart keeps its compliance risk away from HireHub. Only people who have shown interest are handed over.</p></div>
+    </div>
+
+    <h3 style="margin-top:32px">How it uses the companions</h3>
+    <div class="grid g2" style="margin-top:10px">
+      <div class="card"><span class="badge b-built">Built, not yet run live</span><h3>NpiData: finds prospects</h3><p>Search the public provider registry by specialty, state, or distance from a ZIP code, then add the people you want as prospects. The registry gives a practice address and a practice phone line only, never a personal email or mobile number, and a practice line is never texted.</p></div>
+      <div class="card"><span class="badge b-built">Built, not yet run live</span><h3>HireHub: takes over after interest</h3><p>When a prospect says they want to hear about roles, hand them off. They arrive in HireHub as a candidate with their name, personal email and phone, ready to be tied to a job. Nothing else travels with them.</p></div>
+      <div class="card"><span class="badge b-planned">Planned, optional</span><h3>Job boards: fills "new jobs near you" messages</h3><p>Open roles from job boards could be merged into a message as a "new jobs near you" line. This is not built.</p></div>
+      <div class="card"><span class="badge b-planned">Planned, optional</span><h3>Resume parsers: read a CV a prospect sends back</h3><p>If a prospect replies with a CV, a resume parser could read it so the recruiter does not retype it. This is not built.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Five steps from a name in a registry to a candidate in the hiring system.</p>
+    <ol class="steps">
+      <li><strong>Find</strong><span>Search NpiData by specialty, state or distance and add the clinicians you want as prospects. Anyone already a prospect is flagged, not duplicated.</span></li>
+      <li><strong>Get consent</strong><span>Add a personal email or mobile number and record how and when the prospect agreed to hear from you, with the wording they saw.</span></li>
+      <li><strong>Reach out</strong><span>Enrol prospects in a sequence of texts and emails with delays and send windows. Every message passes the contact gate first.</span></li>
+      <li><strong>Log everything</strong><span>Every message, reply, call and note lands on the prospect timeline. A reply stops the sequence and creates a follow-up for the recruiter.</span></li>
+      <li><strong>Hand off</strong><span>When a prospect is interested, hand them to HireHub as a candidate. Their sequences end and nothing further is sent from here.</span></li>
+    </ol>
+
+    <h3 style="margin-top:32px">The value</h3>
+    <div class="grid g2" style="margin-top:10px">
+      <div class="card"><h3>Nothing is sent without consent</h3><p>A text or email goes out only if the prospect agreed, is not on the suppression list and it is not quiet hours where they are.</p></div>
+      <div class="card"><h3>One gate for every contact</h3><p>Sequences, hand-offs and one-off messages all ask the same contact gate, and the profile shows its answer and the reason for each channel.</p></div>
+      <div class="card"><h3>Every contact is logged</h3><p>Messages, replies, calls and notes are on one timeline, so anyone picking up a prospect sees the whole history.</p></div>
+      <div class="card"><h3>Nothing falls between sourcing and hiring</h3><p>A prospect moves from first search to a HireHub candidate with a recorded hand-off, its sync status and a retry if it fails.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="tint">
+  <div class="wrap">
+    <h2>What a recruiter can do</h2>
+    <p class="sub">The screens of the product, in the order a recruiter meets them.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Today</h3><p>Follow-ups that are due today or overdue, and the replies waiting for an answer, so the day starts with who to talk to.</p></div>
+      <div class="card"><h3>Prospects</h3><p>Everyone being worked, filtered by stage, owner and state. Recruiters see their own; team leads see their team; admins see everyone.</p></div>
+      <div class="card"><h3>Prospect profile</h3><p>One page per person: contact details, consent per channel, the contact gate's answer with its reason, the sequence they are in, the hand-off status and the full timeline of messages, replies, calls and notes.</p></div>
+      <div class="card"><h3>Sourcing</h3><p>Search the registry, see who is already a prospect, add the ones you want in one step, and save a search to run again.</p></div>
+      <div class="card"><h3>Sequences</h3><p>Build a numbered series of texts and emails, each with its template, delay and send window. Once a sequence has been used its steps are frozen, so history always matches what was sent.</p></div>
+      <div class="card"><h3>Templates</h3><p>Write messages with merge fields such as first name, specialty and city. Unknown fields are refused when you save, and a preview shows exactly how it will read. A missing value becomes a friendly fallback, never a blank.</p></div>
+      <div class="card"><h3>Outbox</h3><p>Everything the system sent, or would have sent, with its status and the reason when it was held back. While real sending is off, this page shows exactly what would have gone out.</p></div>
+      <div class="card"><h3>Admin</h3><p>The do-not-contact list, the people and roles, and the status of the messaging switches.</p></div>
+    </div>
+    <div class="mock" style="margin-top:22px" aria-label="Illustration of a contact gate answer">
+      <strong>What the profile tells a recruiter (illustration)</strong>
+      <div class="row"><span>Text message</span><span><span class="badge b-stop">Not allowed</span> Quiet hours where the prospect lives</span></div>
+      <div class="row"><span>Email</span><span><span class="badge b-ok">Allowed</span> Consent recorded</span></div>
+      <div class="row"><span>Practice phone line</span><span><span class="badge b-stop">Not allowed</span> A practice line is never texted</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="safeguards">
+  <div class="wrap">
+    <h2>Safeguards built into the product</h2>
+    <p class="sub">Outreach to people who have not applied carries real obligations. The product makes the safe path the only path.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Safeguard</th><th>What it means for the recruiter</th></tr></thead>
+      <tbody>
+        <tr><td>Consent per channel</td><td>Text and email consent are recorded separately, with the date, how it was obtained and the wording the prospect saw. No consent, no message.</td></tr>
+        <tr><td>One contact gate</td><td>Every message is checked twice, when it is queued and again just before it goes: stage, a usable contact point, the do-not-contact list, consent and, for texts, local time.</td></tr>
+        <tr><td>Quiet hours</td><td>Texts are held outside 8:00 to 21:00 in the prospect's own time zone, and withheld entirely when the time zone is unknown.</td></tr>
+        <tr><td>STOP and unsubscribe</td><td>A reply of STOP, or a click on the unsubscribe link in any email, withdraws consent, adds the person to the do-not-contact list and stops their sequences in one step.</td></tr>
+        <tr><td>Every email is identifiable</td><td>Each email carries the sender's postal address and a one-click unsubscribe link; each text ends with how to opt out.</td></tr>
+        <tr><td>Two separate switches</td><td>Text and email each have their own on/off switch, both off by default and set only by server configuration, never from the website.</td></tr>
+        <tr><td>Nothing invented</td><td>Contact details are only those entered or given by the prospect. A prospect with no personal email cannot be handed off, and the product says why instead of making an address up.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="people" class="tint">
+  <div class="wrap">
+    <h2>Who uses it</h2>
+    <p class="sub">Four roles. What a person sees is limited by role, and the server enforces it.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Recruiter</h3><p>Works their own prospects: sourcing, consent, sequences, follow-ups, hand-off.</p></div>
+      <div class="card"><h3>Team lead</h3><p>Everything a recruiter does, across the team, and can move a prospect to another recruiter.</p></div>
+      <div class="card"><h3>Admin</h3><p>Sees everyone, manages the do-not-contact list, people and settings.</p></div>
+      <div class="card"><h3>Viewer</h3><p>Can look, but not change anything or send anything.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <h2>Honest status</h2>
+    <p class="sub">What this is, and what it is not yet.</p>
+    <ul class="plain">
+      <li>Recruiter CRM is a proof of concept, not a live service.</li>
+      <li>By default nothing is actually sent. Messages are written to a log-only outbox, and the Outbox page shows exactly what would have gone out.</li>
+      <li>Real sending is switched on only by server configuration, never from the website.</li>
+    </ul>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card"><span class="badge b-built">Built, not yet run live</span><h3>Registry search and HireHub hand-off</h3><p>The features exist and have been tested against stand-ins. They have not yet been tried against the real NpiData or HireHub.</p></div>
+      <div class="card"><span class="badge b-built">Built, not yet run live</span><h3>Text and email sending</h3><p>Real senders exist for text and email, but have never sent a message through a real provider. Using them also needs carrier registration for US business texting, which has not been done.</p></div>
+      <div class="card"><span class="badge b-planned">Planned, optional</span><h3>New jobs near you</h3><p>Merging open roles from job boards into a message. Not built.</p></div>
+      <div class="card"><span class="badge b-planned">Planned, optional</span><h3>Reading a CV a prospect sends back</h3><p>Not built.</p></div>
+    </div>
+    <div class="note warn">The consent wording and the opt-out rules have not had a legal review. Nothing in this tour is legal advice.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Recruiter CRM is a proof of concept. This tour describes what the product does; the same story is told on the product's own "How it works" page.</div>
+</footer>
+</body>
+</html>

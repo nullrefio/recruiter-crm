@@ -1,0 +1,10 @@
+# Runtime-only image: no dotnet SDK, no NuGet restore.
+# You run `dotnet publish` locally first (where the private Nullref*
+# NuGet feed is reachable), so this just copies the already-built app in.
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY . .
+EXPOSE 8080
+# Exec form, so `docker compose run --rm api seed-first-admin` passes the
+# command word straight to the app.
+ENTRYPOINT ["dotnet", "Nullref.RecruiterCrm.WebsiteApi.dll"]

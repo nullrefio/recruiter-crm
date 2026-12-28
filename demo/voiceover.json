@@ -1,0 +1,19 @@
+{
+  "voice": "Kore",
+  "model": "gemini-3.1-flash-tts-preview",
+  "stylePrompt": "Read for a professional product tutorial. Warm, clear and brisk, with no long pauses.",
+  "scenes": [
+    { "id": "title", "caption": "", "line": "This is Recruiter CRM: outreach to clinicians, only with their consent. Here is a short tour." },
+    { "id": "today", "caption": "Today: follow-ups and new replies", "line": "A recruiter starts on the Today page. Overdue follow ups, what is due today, and new replies, all in one place." },
+    { "id": "prospects", "caption": "One record for every clinician", "line": "Every clinician has one record. Search by name, or filter by stage and owner." },
+    { "id": "record", "caption": "Can we contact this person?", "line": "Each record answers the most important question first: can we contact this person? Here, email is allowed, but texts are held, because their time zone is unknown." },
+    { "id": "history", "caption": "Consent and history on one page", "line": "Further down are the contact details, the consent behind each one, and the history of every touch." },
+    { "id": "sourcing", "caption": "Search the public provider registry", "line": "To find new people, Sourcing searches a public provider registry by specialty, location, or distance. The registry is not connected in this demo." },
+    { "id": "template", "caption": "Templates with merge fields", "line": "Messages are written once as templates. Merge fields fill in each person's details, and an unknown field is refused when you save." },
+    { "id": "sequence", "caption": "Multi-step text and email sequences", "line": "A sequence strings those templates into steps, with delays and send windows, so nobody has to remember the follow ups." },
+    { "id": "outbox", "caption": "Blocked messages show the reason", "line": "Every message is checked before it goes out. The outbox keeps the blocked ones too, and tells you exactly why each was stopped." },
+    { "id": "admin", "caption": "Sending is off by default", "line": "Sending is off by default. In this demo, messages are recorded and nothing actually leaves the system." },
+    { "id": "how", "caption": "Interested people move on to HireHub", "line": "When someone is interested, they can be handed to HireHub, the applicant tracking system. That link is built, but not yet run live." },
+    { "id": "close", "caption": "", "line": "Recruiter CRM. A proof of concept built with dot net, React, and Postgres." }
+  ]
+}

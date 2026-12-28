@@ -1,0 +1,114 @@
+# Recruiter CRM: proof-of-concept deployment. NOTHING IN THIS FILE HAS BEEN RUN.
+#
+# Four services: postgres, a one-off `migrate`, the `api`, and `web` (nginx).
+# Run exactly ONE api container: the recurring jobs (message dispatch, HireHub
+# sync) run inside the API process and the guard against a double send is a
+# ten-minute lease, not a lock. Do not scale it.
+#
+# Every secret comes from the .env file next to this one (see .env.example).
+# Both messaging kill switches and the HireHub switch default to OFF here.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    # No published port: the database is reachable only from the other
+    # containers. Use `docker compose exec postgres psql -U crm crm` to get in.
+    environment:
+      POSTGRES_DB: crm
+      POSTGRES_USER: crm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm -d crm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - crm
+
+  # One-off job: applies EF Core migrations, then exits. `api` waits for it to
+  # finish successfully before it starts.
+  migrate:
+    build:
+      context: ./migrations
+      dockerfile: ../Dockerfile.migrations
+    environment:
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=crm;Username=crm;Password=${POSTGRES_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - crm
+
+  api:
+    build:
+      context: ./api
+      dockerfile: ../Dockerfile.api
+    # Fixed name: nginx reaches it as http://crm-api:8080. Also what stops a
+    # second copy from being started by accident.
+    container_name: crm-api
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=crm;Username=crm;Password=${POSTGRES_PASSWORD}
+      Jwt__SigningKey: ${Jwt__SigningKey:?set Jwt__SigningKey in .env (at least 32 characters)}
+      Jwt__Audience: recruitercrm-api
+      # The website's public origin, for the browser's cross-origin check.
+      Cors__AllowedOrigins__0: ${PUBLIC_BASE_URL:?set PUBLIC_BASE_URL in .env}
+      # Believe X-Forwarded-For only from the nginx container (fixed address below).
+      ForwardedHeaders__KnownProxies__0: 172.28.0.10
+      RecurringJobs__Enabled: ${RecurringJobs__Enabled:-true}
+
+      # ---- Messaging. BOTH KILL SWITCHES OFF: messages go to the log-only sender. ----
+      Messaging__SmsEnabled: ${Messaging__SmsEnabled:-false}
+      Messaging__EmailEnabled: ${Messaging__EmailEnabled:-false}
+      Messaging__PublicBaseUrl: ${PUBLIC_BASE_URL}
+      Messaging__UnsubscribeSigningKey: ${Messaging__UnsubscribeSigningKey:-}
+      Messaging__PostalAddress: ${Messaging__PostalAddress:-}
+      Messaging__Twilio__AccountSid: ${Messaging__Twilio__AccountSid:-}
+      Messaging__Twilio__AuthToken: ${Messaging__Twilio__AuthToken:-}
+      Messaging__Twilio__FromNumber: ${Messaging__Twilio__FromNumber:-}
+      Messaging__Twilio__MessagingServiceSid: ${Messaging__Twilio__MessagingServiceSid:-}
+      Messaging__Twilio__InboundUrl: ${Messaging__Twilio__InboundUrl:-}
+      Messaging__Twilio__StatusCallbackUrl: ${Messaging__Twilio__StatusCallbackUrl:-}
+      Messaging__Email__Region: ${Messaging__Email__Region:-us-east-1}
+      Messaging__Email__AccessKeyId: ${Messaging__Email__AccessKeyId:-}
+      Messaging__Email__SecretAccessKey: ${Messaging__Email__SecretAccessKey:-}
+      Messaging__Email__FromAddress: ${Messaging__Email__FromAddress:-}
+      Messaging__Email__SnsTopicArn: ${Messaging__Email__SnsTopicArn:-}
+
+      # ---- Companions. Empty / off until set. ----
+      NpiData__BaseUrl: ${NpiData__BaseUrl:-}
+      Hirehub__Enabled: ${Hirehub__Enabled:-false}
+      Hirehub__BaseUrl: ${Hirehub__BaseUrl:-}
+      Hirehub__ApiToken: ${Hirehub__ApiToken:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - crm
+
+  web:
+    build:
+      context: ./web
+      dockerfile: ../Dockerfile.web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    networks:
+      crm:
+        ipv4_address: 172.28.0.10
+
+networks:
+  crm:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  pgdata:

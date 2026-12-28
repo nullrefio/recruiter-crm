@@ -1,0 +1,15 @@
+global using System.ComponentModel.DataAnnotations;
+global using Microsoft.EntityFrameworkCore;
+global using Nullref.Analyzers.CommandQueryGenerator;
+global using Nullref.Common.Caching;
+global using Nullref.Common.DependencyInjection;
+global using Nullref.Common.EFFunctional;
+global using Nullref.Common.Logging;
+global using Nullref.Common.ModelBases;
+global using Nullref.Common.ModelBases.Attributes;
+global using Nullref.Common.ModelBases.Models;
+global using Nullref.Common.TextToQuery;
+global using Nullref.RecruiterCrm.DataStorage.Services.Core.Resolvers;
+global using Nullref.RecruiterCrm.Domain.Types;
+global using Nullref.RecruiterCrm.Infrastructure;
+global using DbEntity = Nullref.RecruiterCrm.DataStorage.Entity;

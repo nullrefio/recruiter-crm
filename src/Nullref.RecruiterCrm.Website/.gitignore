@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.local
+.env
+*.tsbuildinfo
+*.timestamp-*.mjs
+test-results/
+playwright-report/
+playwright/.cache/
